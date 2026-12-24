@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Mijn-Huis</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 34rem; margin: 12vh auto; padding: 0 24px; font: 18px/1.5 system-ui, sans-serif; }
+    button { font: inherit; padding: 12px 20px; border: 0; border-radius: 10px; background: #17443d; color: #fff; cursor: pointer; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Mijn-Huis</h1>
+  <p id="intro">Persoonlijk dashboard dat thuis de status van mijn eigen auto toont.
+    <span lang="en">Personal home dashboard that shows the status of my own car.</span></p>
+  <div id="done" hidden>
+    <p>Je bent aangemeld bij Volvo. Kopieer het adres en plak het in Mijn Huis bij Instellingen.</p>
+    <button id="copy">Adres kopiëren</button>
+    <p id="result" role="status"></p>
+  </div>
+  <p id="failed" hidden>Volvo heeft de aanmelding niet afgerond. Begin opnieuw in Mijn Huis.</p>
+  <p><a href="voorwaarden.html">Voorwaarden / Terms and conditions</a></p>
+  <script>
+    // Alles gebeurt in deze browser; er wordt niets verstuurd of opgeslagen.
+    const query = new URLSearchParams(location.search);
+    if (query.has("code")) {
+      document.getElementById("intro").hidden = true;
+      document.getElementById("done").hidden = false;
+    } else if (query.has("error")) {
+      document.getElementById("failed").hidden = false;
+    }
+    document.getElementById("copy").addEventListener("click", async () => {
+      const result = document.getElementById("result");
+      try {
+        await navigator.clipboard.writeText(location.href);
+        result.textContent = "Gekopieerd";
+      } catch {
+        result.textContent = "Kopiëren lukt niet. Kopieer het adres uit de adresbalk.";
+      }
+    });
+  </script>
+</body>
+</html>
